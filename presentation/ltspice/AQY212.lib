@@ -1,0 +1,15 @@
+* AQY212 PhotoMOS Relay Subcircuit Model
+* Pins: 1=Anode, 2=Cathode, 3=Drain/Out1, 4=Drain/Out2
+.SUBCKT AQY212 1 2 3 4
+* LED input side (drive through an external series resistor, e.g. 330 ohm)
+* The LED must sit AFTER the 0V sense source (node 1A) so V_sense carries the LED current.
+D1 1A 2 D_LED
+.MODEL D_LED D(Is=1e-12 Rs=2 N=1.5 Eg=1.11 Cjo=15p)
+
+* Output side: current-controlled switch driven by the LED current (Ron ~1.5 ohm)
+W1 3 4 V_sense SW_MOS
+.MODEL SW_MOS CSW(Ron=1.5 Roff=100Meg It=1.0m Ih=0.2m)
+
+* 0V sense source in series with the LED anode
+V_sense 1 1A 0
+.ENDS AQY212
