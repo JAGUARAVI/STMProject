@@ -343,9 +343,9 @@ section("Analog front end", "Four measurement paths behind one 4-wire terminal, 
   card(s, 8.6, 1.25, 4.13, 5.55);
   txt(s, "What the instrument does", { x: 8.85, y: 1.4, w: 3.7, h: 0.35, fontSize: 15, bold: true });
   bullets(s, [
-    "Steps V_BIAS 0 → 20 V; each step = pre-charge, settle, full autoranged + fused reading",
-    "DC-bias monitor (R38/R39 ÷11, U10) reports the actual bias at the DUT in every event",
-    "Output: C(V) curve, stored and plotted by the dashboard",
+    "V_BIAS (0–20 V) comes from a bench supply on J6; at each setting: pre-charge, settle, full autoranged + fused reading",
+    "DC-bias monitor (R38/R39 ÷11, U10) lets the firmware read the actual bias at the DUT",
+    "Every point is stored in SQLite; the C(V) curve is plotted from the CSV",
     "Use case: MQ-series gas-sensor calibration needs R and C at operating bias",
   ], 8.85, 1.85, 3.7, 4.8, { fontSize: 13 });
 }
