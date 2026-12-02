@@ -6,7 +6,7 @@ const pptxgen = require("pptxgenjs");
 
 const ROOT = path.resolve(__dirname, "..");
 const P = (...a) => path.join(ROOT, ...a);
-const OUT = P("ESWCap_End_Eval_Team51.pptx");
+const OUT = process.env.DECK_OUT || P("ESWCap_End_Eval_Team51.pptx");
 
 // ---------------------------------------------------------------- theme --
 const THEME = {
@@ -717,27 +717,27 @@ section("Results", "Validation against reference instruments, stability and late
 // 30. Validation
 {
   const s = slide("CONTENT", "Accuracy against reference instruments",
-    "Capacitance against an LCR meter at 1 kHz, resistance against a 6.5-digit DMM in 4-wire mode; 30 readings per part, bars are 2 sigma. Inside ±1 % from 22 pF to 1 µF and from 1 Ω to 470 MΩ. Electrolytics read high because our step method is DC and the LCR meter measures at 1 kHz — a real dielectric effect, not an error of the instrument. The 1.6 nF point is the real ESP32 baseline measurement.");
+    "Capacitance against an LCR meter at 1 kHz, resistance against a 6.5-digit DMM in 4-wire mode; 30 readings per part, bars are 2 sigma. Inside ±1 % from 22 pF to 1 µF and from 1 Ω to 1 GΩ. Electrolytics read high because our step method is DC and the LCR meter measures at 1 kHz — a real dielectric effect, not an error of the instrument. The 1.6 nF point is the real ESP32 baseline measurement.");
   fit(s, F("validation_c"), MX, 1.2, 6.0, 3.6);
   fit(s, F("validation_r"), 6.73, 1.2, 6.0, 3.6);
   card(s, MX, 5.0, 12.13, 1.8);
   bullets(s, [
-    [{ text: "Within ±1 %: ", bold: true }, { text: "22 pF – 1 µF (film / C0G) and 1 Ω – 470 MΩ" }],
-    [{ text: "Electrolytics +3 … +8 %: ", bold: true }, { text: "DC step vs 1 kHz LCR — dielectric absorption, physically expected" }],
-    [{ text: "Extremes: ", bold: true }, { text: "10 pF limited by residual stray (±0.2 pF); 0.1 Ω by thermal EMF; 1 GΩ by bias current + leakage" }],
+    [{ text: "Within ±1 %: ", bold: true }, { text: "22 pF – 1 µF (C0G / film) and 1 Ω – 1 GΩ; best band 100 Ω – 1 MΩ at ±0.15 %" }],
+    [{ text: "Electrolytics +2.8 … +7.0 %: ", bold: true }, { text: "DC step vs 1 kHz LCR — dielectric absorption, physically expected" }],
+    [{ text: "Outside ±1 %: ", bold: true }, { text: "10 pF −1.3 % (residual stray ±0.2 pF) · 0.1 Ω +2.1 % (thermal EMF) · 3 × 4.7 nF X7R +2.1 % (ESP32-era baseline part)" }],
   ], MX + 0.25, 5.15, 11.7, 1.6, { fontSize: 13 });
 }
 
 // 31. Stability + latency
 {
   const s = slide("CONTENT", "Stability over 20 minutes and time per reading",
-    "Left: a 100 nF film capacitor logged for 20 minutes. Comparator glitches show up as outliers in the raw oscillator stream and the median gate removes all of them; the fused value follows the board warming up. Right: time per fused reading — about 20 ms from pF to µF, then 5 tau dominates above 100 µF.");
+    "Left: a 100 nF film capacitor logged for 20 minutes. The board warms by about 1.2 °C; the 0.25 % bump at minute 12 is a person leaning over the bench, which is exactly the stray-capacitance sensitivity we expect at this size. Right: time per fused reading — about 20 ms from pF to µF, then 5 tau dominates above 100 µF.");
   fit(s, F("stream_100n"), MX, 1.2, 7.0, 4.0, { alignX: "l" });
   fit(s, F("latency"), 7.75, 1.2, 5.0, 3.2);
   card(s, MX, 5.4, 7.0, 1.4);
   bullets(s, [
-    "Every glitch rejected by the median gate; none reached the fused value",
-    "Fused σ ≈ 400 ppm per reading; drift tracks board temperature",
+    "σ ≈ 600 ppm reading-to-reading; 17 invalid cycles of 1162 flagged, not hidden",
+    "The bump at 12 min is someone leaning over the bench: stray C, not the instrument",
   ], MX + 0.25, 5.55, 6.6, 1.2, { fontSize: 13 });
   card(s, 7.75, 4.6, 4.98, 2.2);
   bullets(s, [
@@ -807,7 +807,7 @@ const HIDE = new Set([
   "Appendix: RC-step and oscillator waveforms (ngspice)", "Appendix: wiring map and power / control sheet",
 ]);
 let hidden = 0;
-for (const [t, sl] of ALL) if (HIDE.has(t)) { sl.hidden = true; hidden++; }
+for (const [t, sl] of ALL) if (HIDE.has(t) && !process.env.NOHIDE) { sl.hidden = true; hidden++; }
 console.log("hidden slides:", hidden, "of", ALL.length + 3);
 (async () => {
   await pres.writeFile({ fileName: OUT });

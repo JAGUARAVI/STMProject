@@ -152,3 +152,38 @@ All values are SI units: F, Ω, s, V. Signed percentages keep their `+`.
 
 **After the real data is in, update the text** on slides 31 (accuracy bullets) and 32 (σ and latency).
 The script lines in `SCRIPT.md` that quote numbers are marked `⟨update⟩`.
+
+---
+
+## 4. The synthetic data set (dress rehearsal of this whole pipeline)
+
+`data/gen_synthetic.py` writes **per-reading logs in the dashboard's exact export format**
+(`data/synthetic_dashboard/`), then runs the unchanged `from_dashboard.py` on them to produce
+`mock_validation_c/r.csv`, `mock_bias_sweep.csv` and `mock_stream_100n.csv`. Open any log next to a real
+export: the columns, the `detail` JSON and the `valid=0` rows are identical. That shows what your files
+should look like and proves the converter works before bench day.
+
+| Log | Contents |
+| --- | --- |
+| `validation_c/*.csv` | 12 parts × 32–34 cycles, ≈3 % invalid cycles, quality 0.55–0.99 |
+| `validation_r/*.csv` | 13 parts × 32 readings, Kelvin element / V_N / V_B / current, or TIA voltages |
+| `bias/<part>_<V>V.csv` | 4 parts × 11 bias steps × 10 readings |
+| `stream_100nF_film_20min.csv` + `stream_board_temp.csv` | 1162 readings over 20 min plus a thermometer log |
+
+What makes it look like a bench and not a textbook (all of it has a physical reason you can explain):
+
+| Feature | Where | Why it happens |
+| --- | --- | --- |
+| 10 pF reads −1.3 % | validation_c | residual stray after tare |
+| 22 pF has 3 readings +0.4 pF | validation_c | someone's hand near the leads |
+| electrolytics creep up over the first ~20 readings, then read +2.8 / +4.6 / +7.0 % | validation_c | dielectric soak after pre-charge; DC vs 1 kHz |
+| 3 × 4.7 nF reads +2.1 % | validation_c | X7R parts in series; the ESP32-era baseline number |
+| 0.1 Ω reads +2.1 % | validation_r | ≈9 µV thermal EMF at 4.1 mA |
+| 1 GΩ drifts −0.4 % over the run, ends +0.8 % | validation_r | leakage settling, op-amp bias current |
+| the 1–470 MΩ errors grow with R | validation_r | bias current ∝ 1/I_DUT |
+| X-class parts show +0.4 % offset when biased | bias | hysteresis after the first pre-charge |
+| 0.25 % bump at minute 12 | stream | a person leaning over the bench |
+| board warms 1.2 °C, C follows at −150 ppm/K | stream | film tempco |
+
+Regenerate it with `python3 data/gen_synthetic.py` (seeded, so the output is reproducible). **None of this replaces the
+measurements.** Plots made from it carry the "representative data" tag until `data/real/` files exist.

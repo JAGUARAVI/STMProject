@@ -138,7 +138,7 @@ Then remove the `tag=` argument on the dashboard clip in `build_video.py`.
 ## Results and close (Speaker A, 0:35)
 
 **Slide 31: Accuracy (0:25)**
-> "⟨update⟩ Thirty readings per part against an LCR meter and a 4-wire DMM. Within 1 % from 22 pF to 1 µF and from 1 Ω to 470 MΩ. Electrolytics read 3 to 8 % high, and that's physics, not error: we measure at DC and the LCR meter at 1 kHz. The extremes are limited by what we expected: stray capacitance at 10 pF, thermal EMF at 0.1 Ω, leakage at 1 GΩ."
+> "⟨update⟩ Thirty readings per part against an LCR meter and a 4-wire DMM. Within 1 % from 22 pF to 1 µF and from 1 Ω to 1 GΩ. Electrolytics read 3 to 7 % high, and that's physics, not error: we measure at DC and the LCR meter at 1 kHz. The extremes are limited by what we expected: stray capacitance at 10 pF, thermal EMF at 0.1 Ω, leakage at 1 GΩ."
 
 **Slide 34: Thank you (0:10)**
 > "Next: the ESP32 bridge, automated C-V sweeps for gas sensors, and validating on the assembled PCB. Everything is in the repository. Thank you, we're happy to take questions."

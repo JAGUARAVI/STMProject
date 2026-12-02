@@ -339,7 +339,7 @@ def fig_validation():
                         fontsize=8.5, color=MUTED)
         ax.set_xscale("log")
         eng_axis(ax, unit)
-        ax.set_ylabel("error (%)  ·  bars = 2σ, n = 30")
+        ax.set_ylabel("error (%)  ·  bars = 2σ, n ≥ 30")
         ax.set_title(title)
         lo, hi = min(-2, err.min() - 1.5), max(2, err.max() + 1.5)
         ax.set_ylim(lo, hi)
@@ -355,15 +355,21 @@ def fig_stream():
     base = np.median(f[:40])
     ppm = lambda x: 1e6 * (x / base - 1)  # noqa: E731
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 5.2), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1]))
-    a1.plot(t, ppm(adc), ".", ms=2.5, color=COL["rc"], alpha=0.45, label="RC-step samples")
-    good = np.abs(oraw / f - 1) < 0.2
-    a1.plot(t[good], ppm(oraw[good]), ".", ms=2.5, color=COL["osc"], alpha=0.45, label="oscillator samples")
-    a1.plot(t[~good], np.clip(ppm(oraw[~good]), -4500, 4500), "x", ms=7, color=COL["bias"], mew=2,
-            label="glitches (clipped), rejected")
+    a1.plot(t, ppm(adc), ".", ms=2.5, color=COL["rc"], alpha=0.45, label="RC-step estimate")
+    fin = np.isfinite(oraw)
+    good = fin & (np.abs(oraw / f - 1) < 0.2)
+    bad = fin & ~good
+    if good.any():
+        a1.plot(t[good], ppm(oraw[good]), ".", ms=2.5, color=COL["osc"], alpha=0.45, label="oscillator estimate")
+    if bad.any():
+        a1.plot(t[bad], np.clip(ppm(oraw[bad]), -4500, 4500), "x", ms=7, color=COL["bias"], mew=2,
+                label="glitches (clipped), rejected")
     a1.plot(t, ppm(f), color=INK, lw=1.6, label="fused reading")
-    a1.set_ylim(-9000, 5200)
+    lim = max(1500, np.nanpercentile(np.abs(ppm(adc)), 99.5) * 1.6)
+    a1.set_ylim(-lim * 1.5, lim)
     a1.set_ylabel("deviation (ppm)")
-    a1.set_title(f"20-minute log of a 100 nF film capacitor: σ(fused) = {np.std(ppm(f) - np.convolve(ppm(f), np.ones(25) / 25, 'same'))[()]:.0f} ppm")
+    hp = (ppm(f) - np.convolve(ppm(f), np.ones(25) / 25, 'same'))[30:-30]
+    a1.set_title(f"20-minute log of a 100 nF film capacitor: reading-to-reading σ = {np.std(hp):.0f} ppm")
     a1.legend(loc="lower left", ncol=4, fontsize=9.5, markerscale=3)
     if np.isfinite(temp).any():
         a2.plot(t, temp, color=COL["bias"])

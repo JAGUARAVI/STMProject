@@ -1,0 +1,11 @@
+id,host_ts,host_time_iso,dev_ms,mode,valid,value,unit,quality,spread,method,detail,flags
+1,1796282696.803,2026-12-03T12:54:56,2708223,C,1,8.89410971e-07,F,0.89,0.00246107,fusion,"{""n_adc"":3,""n_osc"":0,""raw"":4,""adc"":8.89410971e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":2.409}",
+2,1796282697.852,2026-12-03T12:54:57,2709272,C,1,8.89053888e-07,F,0.95,0.00275913,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":3,""adc"":8.89053888e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.713}",
+3,1796282698.879,2026-12-03T12:54:58,2710298,C,1,8.89462316e-07,F,0.97,0.00183119,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":3,""adc"":8.89462316e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.748}",
+4,1796282699.895,2026-12-03T12:54:59,2711313,C,1,8.90575654e-07,F,0.97,0.0017199,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":2,""adc"":8.90575654e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.754}",
+5,1796282700.935,2026-12-03T12:55:00,2712353,C,1,8.89250581e-07,F,0.97,0.0011979,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":3,""adc"":8.89250581e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.747}",
+6,1796282701.982,2026-12-03T12:55:01,2713400,C,1,8.89906925e-07,F,0.92,0.000830656,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":3,""adc"":8.89906925e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.654}",
+7,1796282703.065,2026-12-03T12:55:03,2714482,C,1,8.88751879e-07,F,0.90,0.00203909,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":3,""adc"":8.88751879e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.619}",
+8,1796282704.082,2026-12-03T12:55:04,2715499,C,1,8.89671932e-07,F,0.93,0.00146463,fusion,"{""n_adc"":3,""n_osc"":0,""raw"":4,""adc"":8.89671932e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":2.517}",
+9,1796282705.090,2026-12-03T12:55:05,2716507,C,1,8.88412161e-07,F,0.98,0.00118575,fusion,"{""n_adc"":3,""n_osc"":0,""raw"":3,""adc"":8.88412161e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":2.659}",
+10,1796282706.091,2026-12-03T12:55:06,2717507,C,1,8.90100674e-07,F,0.95,0.000615982,fusion,"{""n_adc"":2,""n_osc"":0,""raw"":2,""adc"":8.90100674e-07,""osc"":null,""mismatch"":false,""mismatch_ratio"":null,""weight"":1.704}",

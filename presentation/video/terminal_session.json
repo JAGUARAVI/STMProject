@@ -1,0 +1,69 @@
+[
+ [
+  "ls src src/measure",
+  [
+   "src:",
+   "app.c",
+   "bsp",
+   "calib",
+   "main.c",
+   "measure",
+   "proto",
+   "stm32g4xx_hal_msp.c",
+   "stm32g4xx_it.c",
+   "usb",
+   "",
+   "src/measure:",
+   "adc_measure.c",
+   "autorange.c",
+   "board.c",
+   "fusion.c",
+   "osc_calc.c",
+   "osc_measure.c",
+   "rc_fit.c",
+   "rmode.c",
+   "rmode_math.c"
+  ]
+ ],
+ [
+  "wc -l src/*.c src/*/*.c | tail -1",
+  [
+   " 13579 total"
+  ]
+ ],
+ [
+  "make -C test/host",
+  [
+   "make: Entering directory '~/esw-m26-51_praise_claude/Code/STM32G474/test/host'",
+   "cc -std=c99 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -O2 -DESWCAP_HOST_TEST -I../../include -I. ../../src/measure/rc_fit.c ../../src/measure/osc_calc.c ../../src/measure/board.c ../../src/measure/fusion.c ../../src/measure/adc_measure.c ../../src/measure/osc_measure.c ../../src/measure/rmode_math.c ../../src/calib/calib.c stubs.c test_main.c -lm -o esc_test",
+   "./esc_test",
+   "ESWCap host tests",
+   "",
+   "  rc_fit recovers tau from a clean curve               ok",
+   "  rc_fit is insensitive to a biased asymptote hint     ok",
+   "  rc_fit rejects a flat capture                        ok",
+   "  cblock forward/invert round-trips                    ok",
+   "  osc two-point solve recovers K and T0                ok",
+   "  osc two-point rejects references that are too close  ok",
+   "  osc solvers accept the G474 COMP1 K (70 mV hysteresis) ok",
+   "  osc measure inverts the model to the DUT value       ok",
+   "  osc reports ~0 pF for an open socket when tared      ok",
+   "  adc measure recovers the DUT capacitance             ok",
+   "  adc measure falls back when the fit is poor          ok",
+   "  fusion median-gates a single outlier                 ok",
+   "  fusion flags an ADC/oscillator disagreement          ok",
+   "  fusion averages in the log domain                    ok",
+   "  adc two-point calibration recovers R_eff and C0      ok",
+   "  adc one-point calibration recovers R_eff             ok",
+   "  calibration solvers reject degenerate input          ok",
+   "  R-mode calibration setters accept real values and reject typos ok",
+   "  Kelvin equation recovers R from V_N and V_B          ok",
+   "  Kelvin equation rejects out-of-compliance inputs     ok",
+   "  TIA equation recovers R from V_N, VBIAS and V_TIA    ok",
+   "  TIA equation rejects out-of-range inputs             ok",
+   "",
+   "22 passed, 0 failed",
+   "make: Leaving directory '~/esw-m26-51_praise_claude/Code/STM32G474/test/host'"
+  ]
+ ]
+]

@@ -125,8 +125,9 @@ def cmd_stream(a):
     out = [["t_s", "fused_F", "adc_F", "osc_raw_F", "osc_F", "confidence_pct", "board_temp_C"]]
     for r in rows:
         d, t = r["detail"], r["host_ts"] - t0
-        out.append([f"{t:.1f}", f"{r['value']:.6g}", f"{d.get('adc', 'nan')}", f"{d.get('osc', 'nan')}",
-                    f"{d.get('osc', 'nan')}", f"{100 * float(r['quality']):.1f}", temps.get(round(t), "nan")])
+        num = lambda k: "nan" if d.get(k) is None else f"{d[k]:.9g}"  # noqa: E731
+        out.append([f"{t:.1f}", f"{r['value']:.6g}", num("adc"), num("osc"), num("osc"),
+                    f"{100 * float(r['quality']):.1f}", temps.get(round(t), "nan")])
     csv.writer(open(REAL / "stream_100n.csv", "w", newline="")).writerows(out)
     print(f"stream_100n.csv: {len(out) - 1} readings over {(rows[-1]['host_ts'] - t0) / 60:.1f} min")
 
