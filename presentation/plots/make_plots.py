@@ -365,8 +365,11 @@ def fig_stream():
     a1.set_ylabel("deviation (ppm)")
     a1.set_title(f"20-minute log of a 100 nF film capacitor: σ(fused) = {np.std(ppm(f) - np.convolve(ppm(f), np.ones(25) / 25, 'same'))[()]:.0f} ppm")
     a1.legend(loc="lower left", ncol=4, fontsize=9.5, markerscale=3)
-    a2.plot(t, temp, color=COL["bias"])
-    a2.set_ylabel("board °C")
+    if np.isfinite(temp).any():
+        a2.plot(t, temp, color=COL["bias"])
+        a2.set_ylabel("board °C")
+    else:
+        a2.text(0.5, 0.5, "no temperature log", transform=a2.transAxes, ha="center", color=MUTED)
     a2.set_xlabel("time (min)")
     tag(fig, mock)
     save(fig, "stream_100n")

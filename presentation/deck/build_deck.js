@@ -147,8 +147,10 @@ function caption(slide, t, x, y, w) {
   txt(slide, t, { x, y, w, h: 0.3, fontSize: 10.5, color: C.muted, italic: true });
 }
 let sec = null;
+const ALL = [];
 function slide(master, title, notes) {
   const s = pres.addSlide({ masterName: master, sectionTitle: sec });
+  ALL.push([title, s]);
   if (title) s.addText(title, { placeholder: "title" });
   if (notes) s.addNotes(notes);
   return s;
@@ -694,6 +696,20 @@ section("Hardware", "KiCad schematic, 2-layer carrier PCB, and a netlist-checked
   txt(s, "Build guide, wiring map and wire list are generated, not hand-drawn.", { x: 9.35, y: 5.75, w: 3.2, h: 0.9, fontSize: 12, color: C.muted });
 }
 
+// Live demo -----------------------------------------------------------------
+{
+  const s = slide("DARK", "Live demo",
+    "Play the 2:49 demo video (click to start). Narration is in SCRIPT.md, section 'Demo voice-over'. If the video fails, fall back to the dashboard slides (hidden, 21-22) or run dashboard.py live.");
+  const vw = 10.4, vh = vw * 9 / 16;
+  const dv = P("video", "ESWCap_demo.mp4");
+  if (fs.existsSync(dv)) {
+    const cover = "data:image/png;base64," + fs.readFileSync(P("media", "Intro.png")).toString("base64");
+    s.addMedia({ type: "video", path: dv, x: (W - vw) / 2, y: 1.2, w: vw, h: vh, cover });
+  }
+  txt(s, "Hardware → system flow → dashboard (C, bias, R, console) → fusion → bias sequence → calibration → IoT paths → results",
+    { x: MX, y: 7.0, w: 11.5, h: 0.3, fontSize: 11, color: C.mutedDark });
+}
+
 // ============================================================ RESULTS =====
 section("Results", "Validation against reference instruments, stability and latency",
   "Results. Numbers on these slides are being replaced by today's bench logs.");
@@ -782,6 +798,17 @@ pres.addSection({ title: "Appendix" });
 }
 
 // ------------------------------------------------------------------ write --
+const HIDE = new Set([
+  "One terminal, three relay states, four methods", "C-mode on the board: every part, netlist-checked",
+  "Why bias matters: same \"1 µF\", very different parts", "Kelvin autoranging: overlapping regulation windows",
+  "Live dashboard: capacitance", "Live dashboard: resistance, history and calibration state",
+  "Hardware", "Schematic: KiCad + six netlist-checked evaluator sheets", "Breadboard build: five boards, generated and netlist-checked",
+  "Results", "Stability over 20 minutes and time per reading", "Challenges → fixes",
+  "Appendix: RC-step and oscillator waveforms (ngspice)", "Appendix: wiring map and power / control sheet",
+]);
+let hidden = 0;
+for (const [t, sl] of ALL) if (HIDE.has(t)) { sl.hidden = true; hidden++; }
+console.log("hidden slides:", hidden, "of", ALL.length + 3);
 (async () => {
   await pres.writeFile({ fileName: OUT });
   const skill = "/root/.claude/skills/synced/e2104118-1162-4780-b4b2-4235be9875d8_147fab22-14af-4d28-8df0-313c36c765bd/pptx/scripts/apply_theme.js";
